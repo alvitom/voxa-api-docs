@@ -1,0 +1,148 @@
+register:
+  post:
+    summary: "Register"
+    operationId: "register"
+    security: [ ]
+    tags:
+      - Authentication
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../components/schemas/register-user-request.yaml"
+    responses:
+      201:
+        description: "Created"
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/schemas/web-response.yaml"
+                - type: "object"
+                  properties:
+                    success:
+                      example: true
+                    message:
+                      example: "User registered successfully"
+                    data:
+                      $ref: "../components/schemas/user-response.yaml"
+      400:
+        description: "Bad Request"
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/schemas/web-response.yaml"
+                - type: "object"
+                  properties:
+                    success:
+                      example: false
+                    message:
+                      example: "Validation error"
+                    errors:
+                      type: "array"
+                      items:
+                        type: "object"
+                        properties:
+                          field:
+                            type: "string"
+                          message:
+                            type: "string"
+
+login:
+  post:
+    summary: "Login"
+    operationId: "login"
+    security: [ ]
+    tags:
+      - Authentication
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: "../components/schemas/login-user-request.yaml"
+    responses:
+      200:
+        description: "Login success"
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/schemas/web-response.yaml"
+                - type: "object"
+                  properties:
+                    success:
+                      example: true
+                    message:
+                      example: "User login successfully."
+                    data:
+                      $ref: "../components/schemas/login-response.yaml"
+      401:
+        description: "Unauthorized"
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/schemas/web-response.yaml"
+                - type: "object"
+                  properties:
+                    success:
+                      example: false
+                    message:
+                      example: "Email or password is wrong"
+
+logout:
+  delete:
+    summary: "Logout"
+    operationId: "logout"
+    tags:
+      - Authentication
+    responses:
+      200:
+        description: "Logout success"
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/schemas/web-response.yaml"
+                - type: "object"
+                  properties:
+                    success:
+                      example: true
+                    message:
+                      example: "User logout successfully."
+      401:
+        description: "Unauthorized"
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/schemas/web-response.yaml"
+                - type: "object"
+                  properties:
+                    success:
+                      example: false
+                    message:
+                      example: "Please login first"
+
+forgotPassword:
+  post:
+    summary: "Forgot password"
+    operationId: "forgotPassword"
+    tags:
+      - Authentication
+    requestBody:
+
+    responses:
+
+resetPassword:
+  post:
+    summary: "Reset password"
+    operationId: "resetPassword"
+    tags:
+      - Authentication
+    requestBody:
+
+    responses:

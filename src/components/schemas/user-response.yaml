@@ -1,0 +1,26 @@
+type: "object"
+properties:
+  id:
+    type: "string"
+    format: "uuid"
+  email:
+    type: "string"
+    format: "email"
+  phoneNumber:
+    type: "string"
+    example: "+6281234567890"
+  username:
+    type: "string"
+    example: "username"
+  name:
+    type: "string"
+    example: "fullname"
+  gender:
+    type: "string"
+    example: "male"
+  birthday:
+    type: "string"
+    format: "date"
+  ppUrl:
+    type: "string"
+    format: "uri"

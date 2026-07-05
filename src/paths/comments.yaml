@@ -1,0 +1,26 @@
+comments:
+  post:
+    summary: "Create comment"
+    operationId: "createComment"
+    tags:
+      - Comments
+
+  get:
+    summary: "Get comment"
+    operationId: "getComment"
+    tags:
+      - Comments
+
+  patch:
+    summary: "Update comment"
+    operationId: "updateComment"
+    tags:
+      - Comments
+
+  delete:
+    summary: "Delete comment"
+    operationId: "deleteComment"
+    tags:
+      - Comments
+
+

@@ -1,0 +1,142 @@
+profile:
+  get:
+    summary: "Get current user"
+    operationId: "getCurrentUser"
+    tags:
+      - Users
+    responses:
+      200:
+        description: "Get user success"
+        content:
+          application/json:
+            schema:
+              $ref: "../components/schemas/user-response.yaml"
+                    
+      401:
+        description: "Get user failed"
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/schemas/web-response.yaml"
+                - type: "object"
+                  properties:
+                    success:
+                      example: false
+                    message:
+                      example: "Unauthorized"
+  
+  patch:
+    summary: "Update user"
+    operationId: "updateUser"
+    tags:
+      - Users
+    responses:
+      200:
+        description: "Get user success"
+        content:
+          application/json:
+            schema:
+              $ref: "../components/schemas/user-response.yaml"
+      401:
+        description: "Update user failed"
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/schemas/web-response.yaml"
+                - type: "object"
+                  properties:
+                    success:
+                      example: false
+                    message:
+                      example: "Unauthorized"
+
+  delete:
+    summary: "Delete user"
+    operationId: "deleteUser"
+    tags:
+      - Users
+    requestBody:
+
+    responses:
+      200:
+        description: "Delete user success"
+        content:
+          application/json:
+            schema:
+              allOf:
+                  - $ref: "../components/schemas/web-response.yaml"
+                  - type: "object"
+                    properties:
+                      success:
+                        example: true
+                      message:
+                        example: "Delete user successfully."
+                      data:
+                        $ref: "../components/schemas/user-response.yaml"
+      401:
+        description: "Delete user failed"
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/schemas/web-response.yaml"
+                - type: "object"
+                  properties:
+                    success:
+                      example: false
+                    message:
+                      example: "Unauthorized"
+
+password:
+  put:
+    summary: "Change Password"
+    operationId: "changePassword"
+    tags:
+      - Users
+    requestBody:
+
+    responses:
+      200:
+        description: "Change password success"
+        content:
+          application/json:
+            schema:
+              allOf:
+                  - $ref: "../components/schemas/web-response.yaml"
+                  - type: "object"
+                    properties:
+                      success:
+                        example: true
+                      message:
+                        example: "Change password successfully."
+                      data:
+                        $ref: "../components/schemas/user-response.yaml"
+      401:
+        description: "Change password failed"
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: "../components/schemas/web-response.yaml"
+                - type: "object"
+                  properties:
+                    success:
+                      example: false
+                    message:
+                      example: "Unauthorized"
+
+user:
+  get:
+    summary: "Get user profile"
+    operationId: "getUserProfile"
+    tags:
+      - Users
+
+users:
+  get:
+    summary: "User search"
+    operationId: "userSearch"
+    tags:
+      - Users

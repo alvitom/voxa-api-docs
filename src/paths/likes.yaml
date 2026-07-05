@@ -1,0 +1,18 @@
+likes:
+  post:
+    summary: "Like post"
+    operationId: "likePost"
+    tags:
+      - Likes
+
+  delete:
+    summary: "Unlike post"
+    operationId: "unlikePost"
+    tags:
+      - Likes
+
+  get:
+    summary: "Get number of likes from post"
+    operationId: "getLikes"
+    tags:
+      - Likes

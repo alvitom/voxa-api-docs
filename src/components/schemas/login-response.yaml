@@ -1,0 +1,14 @@
+type: "object"
+properties:
+  id:
+    type: "string"
+    format: "uuid"
+  name:
+    type: "string"
+    example: "fullname"
+  token:
+    type: "string"
+    example: "xyzzedfsads"
+  expiredAt:
+    type: "integer"
+    format: "int32"

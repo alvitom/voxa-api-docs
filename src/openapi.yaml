@@ -1,0 +1,104 @@
+openapi: 3.0.3
+
+info:
+  title: Voxa API
+  description: API Specification for Voxa Social Media Application
+  version: 1.0.0
+
+servers:
+  - url: "http://localhost:8080/api/v1"
+    description: "Local Development"
+
+  - url: "https://staging-api.example.com/api/v1"
+    description: "Staging"
+
+  - url: "https://api.example.com/api/v1"
+    description: "Production"
+
+tags:
+  - name: Authentication
+    description: Authentication APIs
+
+  - name: Users
+    description: User APIs
+
+  - name: Posts
+    description: Post APIs
+
+  - name: Follows
+    description: Follow APIs
+
+  - name: Comments
+    description: Comment APIs
+
+  - name: Likes
+    description: Like APIs
+
+security:
+  - BearerAuth: []
+
+paths:
+  /auth/register:
+    $ref: "./paths/auth.yaml#/register"
+
+  /auth/login:
+    $ref: "./paths/auth.yaml#/login"
+  
+  /auth/logout:
+    $ref: "./paths/auth.yaml#/logout"
+
+  /auth/forgot-password:
+    $ref: "./paths/auth.yaml#/forgotPassword"
+
+  /auth/reset-password:
+    $ref: "./paths/auth.yaml#/resetPassword"
+
+  /users:
+    $ref: "./paths/users.yaml#/users"
+
+  /users/me:
+    $ref: "./paths/users.yaml#/profile"
+
+  /users/me/password:
+    $ref: "./paths/users.yaml#/password"
+
+  /users/{username}:
+    $ref: "./paths/users.yaml#/user"
+
+  /users/{username}/follows:
+    $ref: "./paths/follows.yaml#/follows"
+
+  /users/{username}/followers:
+    $ref: "./paths/follows.yaml#/followers"
+
+  /users/{username}/following:
+    $ref: "./paths/follows.yaml#/following"
+
+  /posts:
+    $ref: "./paths/posts.yaml#/posts"
+
+  /posts/{id}:
+    $ref: "./paths/posts.yaml#/post"
+
+  /users/{username}/posts:
+    $ref: "./paths/posts.yaml#/posts"
+
+  /users/{username}/posts/{id}:
+    $ref: "./paths/posts.yaml#/post"
+
+  /posts/{id}/comments:
+    $ref: "./paths/comments.yaml#/comments"
+
+  /users/{username}/posts/{id}/comments:
+    $ref: "./paths/comments.yaml#/comments"
+
+  /posts/{id}/likes:
+    $ref: "./paths/likes.yaml#/likes"
+
+  /users/{username}/posts/{id}/likes:
+    $ref: "./paths/likes.yaml#/likes"
+
+components:
+  securitySchemes:
+    BearerAuth:
+      $ref: "./components/securities/bearer-auth.yaml"

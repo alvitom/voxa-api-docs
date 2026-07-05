@@ -1,0 +1,26 @@
+follows:
+  post:
+    summary: "Follow user"
+    operationId: "followUser"
+    tags:
+      - Follows
+
+  delete:
+    summary: "Unfollow user"
+    operationId: "unfollowUser"
+    tags:
+      - Follows
+
+followers:
+  get:
+    summary: "Get user followers"
+    operationId: "getUserFollowers"
+    tags:
+      - Follows
+
+following:
+  get:
+    summary: "Get user following"
+    operationId: "getUserFollowing"
+    tags:
+      - Follows

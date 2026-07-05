@@ -1,0 +1,29 @@
+type: "object"
+properties:
+  email:
+    type: "string"
+    format: "email"
+    maxLength: 255
+  phoneNumber:
+    type: "string"
+    minLength: 1
+    maxLength: 15
+    example: "+628123456890"
+  password:
+    type: "string"
+    format: "password"
+    minLength: 6
+    maxLength: 255
+  birthday:
+    type: "string"
+    format: "date"
+  name:
+    type: "string"
+    minLength: 3
+    maxLength: 50
+    example: "fullname"
+  username:
+    type: "string"
+    minLength: 1
+    maxLength: 30
+    example: "username"

@@ -1,0 +1,22 @@
+{
+  "name": "api-contracts",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "example": "examples"
+  },
+  "scripts": {
+    "lint": "redocly lint src/openapi.yaml",
+    "preview": "swagger-ui-watcher src/openapi.yaml",
+    "build": "redocly bundle src/openapi.yaml -o dist/openapi.yaml"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@redocly/cli": "^2.35.1",
+    "swagger-ui-watcher": "^2.1.14"
+  }
+}

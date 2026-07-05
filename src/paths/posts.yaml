@@ -1,0 +1,25 @@
+posts:
+  post:
+    summary: "Create post"
+    operationId: "createPost"
+    tags:
+      - Posts
+
+post:
+  get:
+    summary: "Get post"
+    operationId: "getPost"
+    tags:
+      - Posts
+
+  patch:
+    summary: "Update post"
+    operationId: "updatePost"
+    tags:
+      - Posts
+  
+  delete:
+    summary: "Delete post"
+    operationId: "deletePost"
+    tags:
+      - Posts
